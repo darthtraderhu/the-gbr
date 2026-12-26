@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import MarkaLogok from "@/app/components/MarkaLogok";
+import { HONDASHOP, type Logo } from "@/lib/munkak";
 import { getSortedPostsData } from "@/lib/posts"; // <-- BEHÚZZUK A MOTORT!
 import { websiteSchema, professionalServiceSchema } from "@/lib/jsonld";
 import JsonLd from "@/app/components/JsonLd";
@@ -83,8 +84,10 @@ type Project = {
   href?: string;
   /** Mit tud a rendszer — csak az élő oldalon ellenőrizhető tény. */
   features?: string[];
-  /** Képernyőképek az élő oldalról, érzékeny adat nélkül (public/munkak/). */
-  shots?: { src: string; alt: string; label: string }[];
+  /** Saját esettanulmány-oldal (a képek ott vannak, nem a főoldalon). */
+  caseHref?: string;
+  /** Az ügyfél márkalogói, hozzájárulással. */
+  logos?: Logo[];
 };
 
 // Időrendben: ami előbb indult, az áll elöl.
@@ -93,7 +96,7 @@ const PROJECTS: Project[] = [
     tag: "Ügyfél · élő",
     client: true,
     title: "HondaShop",
-    href: "https://www.hondashop.hu/",
+    href: HONDASHOP.url,
     desc: "A Honda, az EGO POWER+ és az MP Motor gépeinek hivatalos webáruháza egy több évtizede piacon lévő importőrnek. Nem sablonbolt: saját rendszer, amelyet az élő bolt mellett építettünk újra, és a bolt egy percre sem állt le. Mi építettük, mi üzemeltetjük.",
     meta: ["hondashop.hu", "Next.js · Supabase"],
     features: [
@@ -103,11 +106,8 @@ const PROJECTS: Project[] = [
       "Viszonteladói és robotfűnyíró-telepítő partnerprogram",
       "Saját kezelőfelület a csapatnak, magazin és hírlevél",
     ],
-    shots: [
-      { src: "/munkak/hondashop/fooldal.webp", alt: "A hondashop.hu nyitóoldala: Honda és EGO POWER+ márkablokk", label: "Nyitóoldal" },
-      { src: "/munkak/hondashop/termekoldal.webp", alt: "Termékoldal a hondashop.hu-n: Honda HRX 476 önjáró fűnyíró", label: "Termékoldal" },
-      { src: "/munkak/hondashop/garancia-regisztracio.webp", alt: "Garanciaregisztráció a hondashop.hu-n jótállási időkkel", label: "Garanciaregisztráció" },
-    ],
+    caseHref: HONDASHOP.path,
+    logos: HONDASHOP.logos,
   },
   {
     tag: "Ügyfél · folyamatban",
@@ -472,15 +472,32 @@ export default function Home() {
                 <h3 className="font-display font-bold [font-size:var(--text-2xl)] tracking-[-0.025em]">
                   {project.title}
                 </h3>
-                {project.href && (
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-block mt-2 [font-family:var(--font-mono)] text-[length:var(--text-2xs)] tracking-[0.14em] uppercase text-[var(--ink)] underline decoration-[var(--signal)] decoration-2 underline-offset-4 hover:text-[var(--signal-deep)]"
-                  >
-                    Megnézem élőben ↗
-                  </a>
+                {project.logos && (
+                  <div className="mt-[var(--space-3)]">
+                    <MarkaLogok logos={project.logos} />
+                  </div>
+                )}
+                {(project.caseHref || project.href) && (
+                  <div className="mt-[var(--space-4)] flex flex-wrap gap-x-[var(--space-5)] gap-y-2 [font-family:var(--font-mono)] text-[length:var(--text-2xs)] tracking-[0.14em] uppercase">
+                    {project.caseHref && (
+                      <Link
+                        href={project.caseHref}
+                        className="text-[var(--ink)] underline decoration-[var(--signal)] decoration-2 underline-offset-4 hover:text-[var(--signal-deep)]"
+                      >
+                        Esettanulmány →
+                      </Link>
+                    )}
+                    {project.href && (
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener"
+                        className="text-[var(--mid)] underline decoration-[var(--rule-strong)] underline-offset-4 hover:text-[var(--ink)]"
+                      >
+                        Élőben ↗
+                      </a>
+                    )}
+                  </div>
                 )}
               </div>
               <div className="col-span-2 sm:col-span-1">
@@ -507,27 +524,6 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            {project.shots && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-[var(--space-4)] px-6 pb-[var(--space-8)] sm:pb-[var(--space-10)] sm:pl-[calc(56px+var(--space-8)+24px)]">
-                {project.shots.map((shot, j) => (
-                  <figure key={shot.src} className={j > 0 ? "hidden sm:block" : undefined}>
-                    <div className="overflow-hidden rounded-[6px] border border-[var(--rule)] bg-[var(--ink)] shadow-[0_1px_0_var(--rule)]">
-                      <Image
-                        src={shot.src}
-                        alt={shot.alt}
-                        width={1600}
-                        height={1000}
-                        sizes="(min-width: 640px) 30vw, 100vw"
-                        className="block h-auto w-full"
-                      />
-                    </div>
-                    <figcaption className="mt-2 [font-family:var(--font-mono)] text-[length:var(--text-2xs)] tracking-[0.14em] uppercase text-[var(--mid)]">
-                      {shot.label}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            )}
             </div>
           ))}
         </div>

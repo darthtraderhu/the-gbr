@@ -178,7 +178,8 @@ Ez a felállás egyben megoldja a videógyártás szolgáltatás bizonyítékát
 > **HondaShop** · link: hondashop.hu, „Megnézem élőben ↗”
 > A Honda, az EGO POWER+ és az MP Motor gépeinek hivatalos webáruháza egy több évtizede piacon lévő importőrnek. Nem sablonbolt: saját rendszer, amelyet az élő bolt mellett építettünk újra, és a bolt egy percre sem állt le. Mi építettük, mi üzemeltetjük.
 > Pontok: közel 400 termék három márkától, bruttó és nettó árral · online garanciaregisztráció, jótállási jegy PDF-ben a fiókban · országos kereskedő- és szervizkereső térképpel · viszonteladói és robotfűnyíró-telepítő partnerprogram · saját kezelőfelület, magazin, hírlevél
-> Képek (public/munkak/hondashop/): nyitóoldal, termékoldal, garanciaregisztráció — az élő oldalról, ünnepi sáv és személyes adat nélkül
+> Márkalogók fehér lapon (Honda, EGO POWER+, MP Motor), linkek: „Esettanulmány →” (/munkak/hondashop) és „Élőben ↗”
+> A képernyőképek NEM a főoldalon vannak (döntés 2026-12-26), hanem az esettanulmány-oldalon (public/munkak/hondashop/)
 > *Lábléc: hondashop.hu · Next.js · Supabase*
 
 **Kártya 2 — `SAJÁT TERMÉK · ÉLŐ`**

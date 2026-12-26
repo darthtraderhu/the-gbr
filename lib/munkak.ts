@@ -1,0 +1,15 @@
+// Névvel szereplő ügyfélmunkák közös adatai (főoldali kártya + esettanulmány).
+// Név, logó és kép csak az ügyfél hozzájárulásával kerülhet ide. Minden állítás
+// az élő oldalon ellenőrizhető; mért eredményszám csak forrással jöhet.
+
+export type Logo = { src: string; alt: string; width: number; height: number };
+
+export const HONDASHOP = {
+  path: "/munkak/hondashop",
+  url: "https://www.hondashop.hu/",
+  logos: [
+    { src: "/munkak/hondashop/logo/honda.svg", alt: "Honda", width: 1579, height: 195 },
+    { src: "/munkak/hondashop/logo/ego.svg", alt: "EGO POWER+", width: 602, height: 217 },
+    { src: "/munkak/hondashop/logo/mp.svg", alt: "MP Motor", width: 1923, height: 442 },
+  ] satisfies Logo[],
+};
