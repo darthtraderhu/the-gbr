@@ -174,10 +174,12 @@ Ez a felállás egyben megoldja a videógyártás szolgáltatás bizonyítékát
 ### Bevezető
 > Ügyfélmunka és saját termék. Az utóbbi nem portfólió-töltelék: azért van itt, mert ezeket magunk üzemeltetjük, és ez a különbség.
 
-**Kártya 1 — `ÜGYFÉL · FOLYAMATBAN`**
-> **Kisgép-forgalmazó webshop**
-> Több évtizede piacon lévő kizárólagos importőr. Élő, forgalmazó webáruház fokozatos újraépítése — a bolt egy percre sem áll le.
-> *Lábléc: ~400 termék · Next.js*
+**Kártya 1 — `ÜGYFÉL · ÉLŐ`** (2026-12: névvel, az ügyfél hozzájárulásával)
+> **HondaShop** · link: hondashop.hu, „Megnézem élőben ↗”
+> A Honda, az EGO POWER+ és az MP Motor gépeinek hivatalos webáruháza egy több évtizede piacon lévő importőrnek. Nem sablonbolt: saját rendszer, amelyet az élő bolt mellett építettünk újra, és a bolt egy percre sem állt le. Mi építettük, mi üzemeltetjük.
+> Pontok: közel 400 termék három márkától, bruttó és nettó árral · online garanciaregisztráció, jótállási jegy PDF-ben a fiókban · országos kereskedő- és szervizkereső térképpel · viszonteladói és robotfűnyíró-telepítő partnerprogram · saját kezelőfelület, magazin, hírlevél
+> Képek (public/munkak/hondashop/): nyitóoldal, termékoldal, garanciaregisztráció — az élő oldalról, ünnepi sáv és személyes adat nélkül
+> *Lábléc: hondashop.hu · Next.js · Supabase*
 
 **Kártya 2 — `SAJÁT TERMÉK · ÉLŐ`**
 > **Pénzügyi alkalmazás**
