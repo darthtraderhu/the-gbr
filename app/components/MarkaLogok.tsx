@@ -14,7 +14,16 @@ export default function MarkaLogok({
   const box = size === "lg" ? "h-[40px] w-[128px]" : "h-[30px] w-[96px]";
   return (
     <ul className="flex flex-wrap items-center gap-x-[var(--space-6)] gap-y-[var(--space-3)]" aria-label="Márkák">
-      {logos.map((logo) => (
+      {logos.map((logo) =>
+        "wordmark" in logo ? (
+          <li key="thegbr" className={`flex shrink-0 items-center ${box}`}>
+            <span
+              className={`font-display font-extrabold tracking-[-0.045em] whitespace-nowrap text-[var(--ink)] ${size === "lg" ? "text-[30px]" : "text-[22px]"}`}
+            >
+              THE GBR<span className="text-[var(--signal)]">.</span>
+            </span>
+          </li>
+        ) : (
         <li key={logo.src} className={`relative shrink-0 ${box}`}>
           <Image
             src={logo.src}
@@ -25,7 +34,8 @@ export default function MarkaLogok({
             className="marka-logo object-contain object-left"
           />
         </li>
-      ))}
+        ),
+      )}
     </ul>
   );
 }

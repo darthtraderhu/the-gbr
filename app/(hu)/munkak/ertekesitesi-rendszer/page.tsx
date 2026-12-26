@@ -5,6 +5,7 @@ import { breadcrumbSchema } from "@/lib/jsonld";
 import { ERTEKESITESI_RENDSZER } from "@/lib/munkak";
 import JsonLd from "@/app/components/JsonLd";
 import Kepernyo from "@/app/components/Kepernyo";
+import MarkaLogok from "@/app/components/MarkaLogok";
 import { Button, Eyebrow, Rail, Seam } from "@/app/components/ui";
 
 // Esettanulmány: a saját értékesítési rendszerünk. A képek a valódi
@@ -148,6 +149,9 @@ export default function ErtekesitesiRendszerEsettanulmany() {
               értékesítés: telefon, személyes eladás, ajánlat, utánkövetés. Először magunknak
               építettük meg, a saját eladásunk is ezen fut. Neked a te folyamatodra szabjuk.
             </p>
+            <div className="mt-[var(--space-6)]">
+              <MarkaLogok logos={ERTEKESITESI_RENDSZER.logos} size="lg" />
+            </div>
             <div className="mt-[var(--space-8)] flex flex-wrap gap-[var(--space-3)]">
               <Button asChild>
                 <Link href="/init">Nekem is ilyen kell</Link>
