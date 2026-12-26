@@ -1,8 +1,9 @@
 import Image from "next/image";
 import type { Logo } from "@/lib/munkak";
 
-// Ügyfél márkalogói fehér lapon: a gyári színek így világos és sötét
-// témában is olvashatók maradnak.
+// Ügyfél márkalogói háttér nélkül, egyforma dobozban: mindegyik ugyanakkora
+// helyet kap, a logó benne arányosan áll (object-contain). Sötét témában
+// egyszínű világos lesz (.marka-logo, globals.css), hogy olvasható maradjon.
 export default function MarkaLogok({
   logos,
   size = "sm",
@@ -10,22 +11,18 @@ export default function MarkaLogok({
   logos: Logo[];
   size?: "sm" | "lg";
 }) {
-  const h = size === "lg" ? 28 : 18;
+  const box = size === "lg" ? "h-[40px] w-[128px]" : "h-[30px] w-[96px]";
   return (
-    <ul className="flex flex-wrap items-center gap-2" aria-label="Márkák">
+    <ul className="flex flex-wrap items-center gap-x-[var(--space-6)] gap-y-[var(--space-3)]" aria-label="Márkák">
       {logos.map((logo) => (
-        <li
-          key={logo.src}
-          className={`inline-flex items-center rounded-[4px] border border-[var(--rule)] bg-white ${size === "lg" ? "px-4 py-3" : "px-3 py-2"}`}
-        >
+        <li key={logo.src} className={`relative shrink-0 ${box}`}>
           <Image
             src={logo.src}
             alt={logo.alt}
-            width={Math.round((logo.width / logo.height) * h)}
-            height={h}
+            fill
             unoptimized
-            className="block w-auto"
-            style={{ height: h }}
+            sizes="128px"
+            className="marka-logo object-contain object-left"
           />
         </li>
       ))}
