@@ -182,6 +182,8 @@ Ez a felállás egyben megoldja a videógyártás szolgáltatás bizonyítékát
 > A képernyőképek NEM a főoldalon vannak (döntés 2026-12-26), hanem az esettanulmány-oldalon (public/munkak/hondashop/)
 > *Lábléc: hondashop.hu · Next.js · Supabase*
 
+**Értékesítési rendszer kártya:** „Esettanulmány →” link a /munkak/ertekesitesi-rendszer oldalra (2026-12-26; képek a bemutató szervezet kitalált adataival).
+
 **Kártya 2 — `SAJÁT TERMÉK · ÉLŐ`**
 > **Pénzügyi alkalmazás**
 > Saját fejlesztés, saját infrastruktúrán. Nincs kire mutogatni, ha elromlik — ezért tudjuk, mit jelent üzemeltetni.

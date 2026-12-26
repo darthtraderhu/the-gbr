@@ -13,3 +13,9 @@ export const HONDASHOP = {
     { src: "/munkak/hondashop/logo/mp.svg", alt: "MP Motor", width: 1923, height: 442 },
   ] satisfies Logo[],
 };
+
+// Saját termék: a képek a valódi rendszerről készültek, a bemutató szervezet
+// kitalált adataival (gbr-sales scripts/demo-szervezet.mjs). Ügyféladat nincs rajtuk.
+export const ERTEKESITESI_RENDSZER = {
+  path: "/munkak/ertekesitesi-rendszer",
+};

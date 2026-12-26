@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import { breadcrumbSchema } from "@/lib/jsonld";
 import { HONDASHOP } from "@/lib/munkak";
 import JsonLd from "@/app/components/JsonLd";
+import Kepernyo from "@/app/components/Kepernyo";
 import MarkaLogok from "@/app/components/MarkaLogok";
 import { Button, Eyebrow, Rail, Seam } from "@/app/components/ui";
 
@@ -84,22 +84,6 @@ const LEAD = "[font-size:var(--text-base)] leading-relaxed text-[var(--ink-2)] m
 
 function Pont() {
   return <span className="text-[var(--signal)]">.</span>;
-}
-
-function Kepernyo({ src, alt, priority }: { src: string; alt: string; priority?: boolean }) {
-  return (
-    <div className="overflow-hidden rounded-[6px] border border-[var(--rule)] bg-[#0b0b0b]">
-      <Image
-        src={src}
-        alt={alt}
-        width={1600}
-        height={1000}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        priority={priority}
-        className="block h-auto w-full"
-      />
-    </div>
-  );
 }
 
 export default function HondaShopEsettanulmany() {
@@ -241,9 +225,7 @@ export default function HondaShopEsettanulmany() {
               { src: `${KEP}/mobil-fo.webp`, alt: "A hondashop.hu nyitóoldala telefonon" },
               { src: `${KEP}/mobil-termek.webp`, alt: "Termékoldal telefonon" },
             ].map((k) => (
-              <div key={k.src} className="overflow-hidden rounded-[18px] border border-[var(--rule)] bg-[#0b0b0b]">
-                <Image src={k.src} alt={k.alt} width={585} height={1266} sizes="(min-width: 1024px) 20vw, 45vw" className="block h-auto w-full" />
-              </div>
+              <Kepernyo key={k.src} src={k.src} alt={k.alt} mobil />
             ))}
           </div>
         </section>
