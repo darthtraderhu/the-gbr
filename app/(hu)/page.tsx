@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MarkaLogok from "@/app/components/MarkaLogok";
-import { HONDASHOP, type Logo } from "@/lib/munkak";
+import { ERTEKESITESI_RENDSZER, HONDASHOP, type Logo } from "@/lib/munkak";
 import { getSortedPostsData } from "@/lib/posts"; // <-- BEHÚZZUK A MOTORT!
 import { websiteSchema, professionalServiceSchema } from "@/lib/jsonld";
 import JsonLd from "@/app/components/JsonLd";
@@ -122,6 +122,7 @@ const PROJECTS: Project[] = [
     title: "Értékesítési rendszer",
     desc: "Ipari és műszaki cégeknek, amelyek egyedi árajánlatból élnek. Arra a szakaszra építjük, ahol az üzlet csendben elcsúszhat: a beérkező megkeresés és az aláírt megrendelés között. A saját értékesítésünk is ezen fut.",
     meta: ["Élő, saját használatban", "Ipari B2B"],
+    caseHref: ERTEKESITESI_RENDSZER.path,
   },
   {
     tag: "Saját termék · élő",

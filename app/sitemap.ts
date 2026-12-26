@@ -31,6 +31,7 @@ const staticRoutes: Array<{
   { path: "/gyors-indulas", changeFrequency: "monthly", priority: 0.8 },
   { path: "/rendszer", changeFrequency: "monthly", priority: 0.8 },
   { path: "/munkak/hondashop", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/munkak/ertekesitesi-rendszer", changeFrequency: "monthly", priority: 0.7 },
   { path: "/dimop-nyerteseknek", changeFrequency: "monthly", priority: 0.7 },
   ...TERMEKEK.map((t) => ({
     path: termekPath(t.id),
