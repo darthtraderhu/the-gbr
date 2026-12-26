@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { getSortedPostsData } from "@/lib/posts"; // <-- BEHÚZZUK A MOTORT!
 import { websiteSchema, professionalServiceSchema } from "@/lib/jsonld";
 import JsonLd from "@/app/components/JsonLd";
@@ -72,13 +73,41 @@ const TECH_STACK = [
   "Vercel",
 ];
 
-const PROJECTS = [
+type Project = {
+  tag: string;
+  client: boolean;
+  title: string;
+  desc: string;
+  meta: string[];
+  /** Élő oldal címe — csak az ügyfél hozzájárulásával. */
+  href?: string;
+  /** Mit tud a rendszer — csak az élő oldalon ellenőrizhető tény. */
+  features?: string[];
+  /** Képernyőképek az élő oldalról, érzékeny adat nélkül (public/munkak/). */
+  shots?: { src: string; alt: string; label: string }[];
+};
+
+// Időrendben: ami előbb indult, az áll elöl.
+const PROJECTS: Project[] = [
   {
-    tag: "Ügyfél · folyamatban",
+    tag: "Ügyfél · élő",
     client: true,
-    title: "Kisgép-forgalmazó webshop",
-    desc: "Több évtizede piacon lévő kizárólagos importőr. Élő webáruház fokozatos újraépítése — a bolt egy percre sem áll le.",
-    meta: ["~400 termék", "Next.js"],
+    title: "HondaShop",
+    href: "https://www.hondashop.hu/",
+    desc: "A Honda, az EGO POWER+ és az MP Motor gépeinek hivatalos webáruháza egy több évtizede piacon lévő importőrnek. Nem sablonbolt: saját rendszer, amelyet az élő bolt mellett építettünk újra, és a bolt egy percre sem állt le. Mi építettük, mi üzemeltetjük.",
+    meta: ["hondashop.hu", "Next.js · Supabase"],
+    features: [
+      "Közel 400 termék három márkától, bruttó és nettó árral",
+      "Online garanciaregisztráció: a jótállási jegy PDF-ben a vásárló fiókjában",
+      "Országos kereskedő- és szervizkereső térképpel, a legközelebbi találattal",
+      "Viszonteladói és robotfűnyíró-telepítő partnerprogram",
+      "Saját kezelőfelület a csapatnak, magazin és hírlevél",
+    ],
+    shots: [
+      { src: "/munkak/hondashop/fooldal.webp", alt: "A hondashop.hu nyitóoldala: Honda és EGO POWER+ márkablokk", label: "Nyitóoldal" },
+      { src: "/munkak/hondashop/termekoldal.webp", alt: "Termékoldal a hondashop.hu-n: Honda HRX 476 önjáró fűnyíró", label: "Termékoldal" },
+      { src: "/munkak/hondashop/garancia-regisztracio.webp", alt: "Garanciaregisztráció a hondashop.hu-n jótállási időkkel", label: "Garanciaregisztráció" },
+    ],
   },
   {
     tag: "Ügyfél · folyamatban",
@@ -427,9 +456,9 @@ export default function Home() {
         </div>
         <div className="border-t border-[var(--rule)]">
           {PROJECTS.map((project, i) => (
+            <div key={project.title} className="border-b border-[var(--rule)]">
             <div
-              key={project.title}
-              className="grid grid-cols-[40px_1fr] sm:grid-cols-[56px_1.1fr_1.5fr_minmax(0,180px)] gap-x-[var(--space-4)] sm:gap-x-[var(--space-8)] gap-y-[var(--space-3)] px-6 py-[var(--space-8)] sm:py-[var(--space-10)] border-b border-[var(--rule)] items-baseline hover:bg-[var(--panel)] transition-colors"
+              className="grid grid-cols-[40px_1fr] sm:grid-cols-[56px_1.1fr_1.5fr_minmax(0,180px)] gap-x-[var(--space-4)] sm:gap-x-[var(--space-8)] gap-y-[var(--space-3)] px-6 py-[var(--space-8)] sm:py-[var(--space-10)] items-baseline hover:bg-[var(--panel)] transition-colors"
             >
               <span className="[font-family:var(--font-mono)] text-[length:var(--text-2xs)] tracking-[0.1em] text-[var(--mid)]">
                 {String(i + 1).padStart(2, "0")}
@@ -443,15 +472,62 @@ export default function Home() {
                 <h3 className="font-display font-bold [font-size:var(--text-2xl)] tracking-[-0.025em]">
                   {project.title}
                 </h3>
+                {project.href && (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-block mt-2 [font-family:var(--font-mono)] text-[length:var(--text-2xs)] tracking-[0.14em] uppercase text-[var(--ink)] underline decoration-[var(--signal)] decoration-2 underline-offset-4 hover:text-[var(--signal-deep)]"
+                  >
+                    Megnézem élőben ↗
+                  </a>
+                )}
               </div>
-              <p className="col-span-2 sm:col-span-1 [font-size:var(--text-base)] text-[var(--ink-2)] leading-relaxed">
-                {project.desc}
-              </p>
+              <div className="col-span-2 sm:col-span-1">
+                <p className="[font-size:var(--text-base)] text-[var(--ink-2)] leading-relaxed">
+                  {project.desc}
+                </p>
+                {project.features && (
+                  <ul className="mt-[var(--space-4)] grid gap-2">
+                    {project.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="grid grid-cols-[14px_1fr] gap-2 [font-size:var(--text-sm)] text-[var(--ink-2)] leading-snug"
+                      >
+                        <span aria-hidden="true" className="mt-[0.45em] h-[6px] w-[6px] rounded-full bg-[var(--signal)]" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
               <div className="col-span-2 sm:col-span-1 [font-family:var(--font-mono)] text-[length:var(--text-2xs)] tracking-[0.14em] uppercase text-[var(--mid)] sm:text-right">
                 {project.meta.map((line) => (
                   <div key={line}>{line}</div>
                 ))}
               </div>
+            </div>
+            {project.shots && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-[var(--space-4)] px-6 pb-[var(--space-8)] sm:pb-[var(--space-10)] sm:pl-[calc(56px+var(--space-8)+24px)]">
+                {project.shots.map((shot, j) => (
+                  <figure key={shot.src} className={j > 0 ? "hidden sm:block" : undefined}>
+                    <div className="overflow-hidden rounded-[6px] border border-[var(--rule)] bg-[var(--ink)] shadow-[0_1px_0_var(--rule)]">
+                      <Image
+                        src={shot.src}
+                        alt={shot.alt}
+                        width={1600}
+                        height={1000}
+                        sizes="(min-width: 640px) 30vw, 100vw"
+                        className="block h-auto w-full"
+                      />
+                    </div>
+                    <figcaption className="mt-2 [font-family:var(--font-mono)] text-[length:var(--text-2xs)] tracking-[0.14em] uppercase text-[var(--mid)]">
+                      {shot.label}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
             </div>
           ))}
         </div>
