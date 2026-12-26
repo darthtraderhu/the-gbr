@@ -616,3 +616,10 @@ h2 {
     animation: none;
   }
 }
+
+/* Ügyfél márkalogói (MarkaLogok): sötét témában egyszínű világos, mert a
+   gyári színek (bordó, fekete felirat) sötét alapon nem olvashatók. */
+[data-theme="dark"] .marka-logo {
+  filter: brightness(0) invert(1);
+  opacity: 0.88;
+}
