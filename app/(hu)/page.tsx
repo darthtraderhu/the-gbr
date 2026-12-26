@@ -123,6 +123,7 @@ const PROJECTS: Project[] = [
     desc: "Ipari és műszaki cégeknek, amelyek egyedi árajánlatból élnek. Arra a szakaszra építjük, ahol az üzlet csendben elcsúszhat: a beérkező megkeresés és az aláírt megrendelés között. A saját értékesítésünk is ezen fut.",
     meta: ["Élő, saját használatban", "Ipari B2B"],
     caseHref: ERTEKESITESI_RENDSZER.path,
+    logos: ERTEKESITESI_RENDSZER.logos,
   },
   {
     tag: "Saját termék · élő",
